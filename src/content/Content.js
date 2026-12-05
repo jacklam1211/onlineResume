@@ -56,7 +56,7 @@ function WorkExperience() {
               <p className="text-base lg:text-xl text-neutral-400">
                 {entry.period} · {entry.location}
               </p>
-              <div className="border-l border-neutral-800 pl-5 mt-4 space-y-8">
+              <div className="border-l border-neutral-800 pl-5 mt-4 space-y-6">
                 {entry.roles.map((role) => (
                   <div key={`${entry.company}-${role.title}`}>
                     <p className="text-lg lg:text-2xl font-semibold text-white">
@@ -65,33 +65,12 @@ function WorkExperience() {
                     <p className="text-base lg:text-xl text-neutral-400">
                       {role.period} · {role.location}
                     </p>
-                    {role.tracks && (
-                      <div className="mt-4 space-y-5">
-                        {role.tracks.map((track) => (
-                          <div key={track.heading}>
-                            <p className="text-base lg:text-xl font-semibold text-neutral-200 mb-2">
-                              {track.heading}
-                            </p>
-                            <ul className="space-y-2 text-sm sm:text-base lg:text-lg text-neutral-300 leading-relaxed">
-                              {track.highlights.map((item) => (
-                                <li key={item}>- {item}</li>
-                              ))}
-                            </ul>
-                          </div>
+                    {role.actingRoles && (
+                      <ul className="mt-2 space-y-1 text-base lg:text-xl text-neutral-300">
+                        {role.actingRoles.map((acting) => (
+                          <li key={acting}>- {acting}</li>
                         ))}
-                      </div>
-                    )}
-                    {role.skills && (
-                      <div className="flex flex-wrap gap-2 mt-3">
-                        {role.skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className="text-xs sm:text-sm border border-neutral-800 px-2 py-0.5 text-neutral-400"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
+                      </ul>
                     )}
                   </div>
                 ))}

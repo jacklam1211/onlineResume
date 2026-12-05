@@ -51,45 +51,20 @@ const profile = {
           title: 'Senior Consultant',
           period: 'Jan 2025 - Present',
           location: 'Hong Kong SAR',
-          tracks: [
-            {
-              heading: 'Technical Lead | Data & Operations (Aviation Sector)',
-              highlights: [
-                'Architected a modern Data ETL Pipeline using Dagster, replacing legacy solution with a more resilient and observable data workflow.',
-                'Acted as a technical advisor to client stakeholders, providing technical decisions on infrastructure estimation on cloud resources and DevSecOps integration.',
-                'Designed microservices solutions for legacy application modernization, focusing on improving scalability and system maintainability for a major airline.',
-                'Led a cross-functional team of 9+ through the full software development lifecycle (SDLC) using Agile practices to deliver three concurrent system enhancements.',
-              ],
-            },
-            {
-              heading: 'DevOps Engineer | DevOps Enterprise Suite (Aviation Sector)',
-              highlights: [
-                'Streamlined CI/CD processes by designing and implementing 30+ GitHub Actions workflows, enhancing the developer experience and deployment speed.',
-                'Strengthened platform security by configuring CyberArk Conjur for automated secret management within RedHat OpenShift environments.',
-                'Managed container security and data protection by implementing specialized plugins for OpenShift, ensuring compliance with enterprise security standards.',
-              ],
-            },
-          ],
-          skills: [
-            'Spring Batch',
-            'Dagster',
-            'Red Hat OpenShift',
-            'GitHub Actions',
-            'CyberArk Conjur',
-            'DevSecOps',
+          actingRoles: [
+            'Technical Lead | Data & Operations (Aviation Sector)',
+            'DevOps Engineer | DevOps Enterprise Suite (Aviation Sector)',
           ],
         },
         {
           title: 'Consultant',
           period: 'Jul 2023 - Dec 2024',
-          location: 'Hong Kong SAR · On-site',
-          skills: ['Microservices', 'Java EE'],
+          location: 'Hong Kong SAR',
         },
         {
           title: 'Associate Consultant',
           period: 'Jul 2022 - Jun 2023',
-          location: 'Hong Kong SAR · On-site',
-          skills: ['Java EE', 'JavaScript'],
+          location: 'Hong Kong SAR',
         },
       ],
     },
@@ -138,20 +113,13 @@ const profile = {
         'Spring',
         'Spring Boot',
         'Spring Batch',
-        'Hibernate',
+        'Express.js',
         'Microservices',
       ],
     },
     {
       category: 'Data Engineering & Python',
-      items: [
-        'Python',
-        'Dagster',
-        'Data ETL Pipelines',
-        'PyTorch',
-        'Pandas',
-        'Matplotlib',
-      ],
+      items: ['Python', 'Dagster', 'Data ETL Pipelines', 'Pandas'],
     },
     {
       category: 'Databases',

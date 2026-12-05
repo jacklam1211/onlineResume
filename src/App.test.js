@@ -35,12 +35,15 @@ test('renders portfolio sections, LinkedIn work experience, skills, and language
   ).toBeInTheDocument();
 
   // Skills & Languages
-  expect(screen.getAllByText('Red Hat OpenShift').length).toBeGreaterThan(0);
-  expect(screen.getAllByText('Spring Batch').length).toBeGreaterThan(0);
-  expect(screen.getAllByText('Dagster').length).toBeGreaterThan(0);
-  expect(screen.getAllByText('GitHub Actions').length).toBeGreaterThan(0);
-  expect(screen.getAllByText('CyberArk Conjur').length).toBeGreaterThan(0);
+  expect(screen.getByText('Red Hat OpenShift')).toBeInTheDocument();
+  expect(screen.getByText('Spring Batch')).toBeInTheDocument();
+  expect(screen.getByText('Express.js')).toBeInTheDocument();
+  expect(screen.getByText('Dagster')).toBeInTheDocument();
+  expect(screen.getByText('Pandas')).toBeInTheDocument();
   expect(screen.getByText('React.js')).toBeInTheDocument();
+  expect(screen.queryByText('Hibernate')).not.toBeInTheDocument();
+  expect(screen.queryByText('PyTorch')).not.toBeInTheDocument();
+  expect(screen.queryByText('Matplotlib')).not.toBeInTheDocument();
   expect(screen.getByText('Cantonese')).toBeInTheDocument();
   expect(screen.getByText('English')).toBeInTheDocument();
   expect(screen.getByText('Mandarin')).toBeInTheDocument();
