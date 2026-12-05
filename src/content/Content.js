@@ -1,151 +1,149 @@
-import React, { useEffect, useState } from 'react';
-
-function ContentDisplay() {
-    return <>
-        <div className="grid grid-rows-2 ">
-            <div className="flex h-screen flex-col justify-center p-4" id="intro">
-                <Introduction />
-            </div>
-            <div className="flex h-screen flex-col justify-center p-4" id="experience">
-                <Educations />
-                <br />
-                <WorkExperience />
-            </div>
-            <div className="flex h-screen flex-col justify-center p-4" id="skill">
-                <SkillSet />
-                <br />
-                <Language />
-            </div>
-        </div>
-
-    </>
-}
+import RoleRotator from '../components/RoleRotator';
+import profile from '../data/profile';
 
 function Introduction() {
-    return <div className='text-4xl lg:text-7xl lg:text-left'>
-        <p>Hello World!</p>
-        <p>I am Jack Lam</p>
-        <p>A <span className="underline">Software Developer</span></p>
+  return (
+    <div className="text-3xl sm:text-4xl lg:text-6xl xl:text-7xl text-center lg:text-left space-y-3">
+      <p>{profile.greeting}</p>
+      <p>I am {profile.name}</p>
+      <RoleRotator initialRole={profile.initialRole} roles={profile.roles} />
+      <div className="pt-8">
+        <a
+          href="#experience"
+          className="inline-block text-sm sm:text-base lg:text-lg text-neutral-500 hover:text-white transition-colors duration-200"
+        >
+          ↓ scroll to explore
+        </a>
+      </div>
     </div>
+  );
 }
 
 function Educations() {
-    return <div>
-        <p className='text-3xl lg:text-5xl text-left'>Education History</p>
-        <div className='text-lg lg:text-2xl text-left lg:my-2.5'>
-            <p className="font-semibold">Bachelor (Hons) in Electronic and Information Engineering</p>
-            <p>The Hong Kong Polytechnic University</p>
-            <p>2018 - 2022</p>
-            <p>Hong Kong</p>
-        </div>
+  return (
+    <div>
+      <h2 className="text-3xl lg:text-5xl font-bold text-left mb-6">
+        Education History
+      </h2>
+      <div className="border-l border-neutral-800 pl-5 space-y-6">
+        {profile.education.map((edu) => (
+          <div key={edu.degree} className="text-lg lg:text-2xl text-left">
+            <p className="font-semibold text-white">{edu.degree}</p>
+            <p className="text-neutral-200">{edu.institution}</p>
+            <p className="text-base lg:text-xl text-neutral-400">
+              {edu.period} · {edu.location}
+            </p>
+          </div>
+        ))}
+      </div>
     </div>
+  );
 }
 
 function WorkExperience() {
-    return <div>
-        <p className='text-3xl lg:text-5xl text-left'>Work Experience</p>
-        <div className='text-lg lg:text-2xl text-left my-2.5'>
-            <p className="font-semibold">Associate Technology Consultant, IBM</p>
-            <p>Jul 2022 - Now</p>
-            <p>Hong Kong</p>
-        </div>
-        <div className='text-lg lg:text-2xl text-left my-2.5'>
-            <p className="font-semibold">Summer Internship, CLP</p>
-            <p>Jul 2021 - Sep 2021</p>
-            <p>Hong Kong</p>
-        </div>
-        <div className='text-lg lg:text-2xl text-left my-2.5'>
-            <p className="font-semibold">Project Coordinator, Hong Kong RFID</p>
-            <p>Jul 2020 - Jun 2021, Oct 2021 - May 2022</p>
-            <p>Hong Kong</p>
-        </div>
+  return (
+    <div>
+      <h2 className="text-3xl lg:text-5xl font-bold text-left mb-6">
+        Work Experience
+      </h2>
+      <div className="border-l border-neutral-800 pl-5 space-y-6">
+        {profile.experience.map((item) => (
+          <div
+            key={`${item.role}-${item.company}`}
+            className="text-lg lg:text-2xl text-left"
+          >
+            <p className="font-semibold text-white">
+              {item.role}, {item.company}
+            </p>
+            <p className="text-base lg:text-xl text-neutral-400">
+              {item.period} · {item.location}
+            </p>
+          </div>
+        ))}
+      </div>
     </div>
+  );
 }
 
 function SkillSet() {
-    return <div>
-        <p className='text-3xl lg:text-5xl text-left'>Skill Set</p>
-        <div className='text-lg lg:text-2xl text-left my-2.5'>
-            <p className="font-semibold">Java</p>
-            <p>Spring, Spring Boot and Hibernate</p>
-        </div>
-        <div className='text-lg lg:text-2xl text-left my-2.5'>
-            <p className="font-semibold">SQL and NoSQL</p>
-            <p>MongoDB, MySQL and OracleDB</p>
-        </div>
-        <div className='text-lg lg:text-2xl text-left my-2.5'>
-            <p className="font-semibold">Python</p>
-            <p>Pytorch, Pandas and Matplotlib</p>
-        </div>
-        <div className='text-lg lg:text-2xl text-left my-2.5'>
-            <p className="font-semibold">JavaScript</p>
-            <p>React.js</p>
-        </div>
+  return (
+    <div>
+      <h2 className="text-3xl lg:text-5xl font-bold text-left mb-6">
+        Skill Set
+      </h2>
+      <div className="space-y-5 text-left">
+        {profile.skills.map((group) => (
+          <div key={group.category}>
+            <p className="text-lg lg:text-2xl font-semibold text-white mb-2">
+              {group.category}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {group.items.map((skill) => (
+                <span
+                  key={skill}
+                  className="border border-neutral-700 px-3 py-1 text-base lg:text-xl text-neutral-200 hover:border-white transition-colors"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
+  );
 }
 
 function Language() {
-    return <div>
-        <p className='text-3xl lg:text-5xl text-left'>Language</p>
-        <div className='text-lg lg:text-2xl text-left my-2.5'>
-            <p className="font-semibold">Cantonese</p>
-        </div>
-        <div className='text-lg lg:text-2xl text-left my-2.5'>
-            <p className="font-semibold">English</p>
-        </div>
-        <div className='text-lg lg:text-2xl text-left my-2.5'>
-            <p className="font-semibold">Mandarin</p>
-        </div>
+  return (
+    <div>
+      <h2 className="text-3xl lg:text-5xl font-bold text-left mb-6">
+        Language
+      </h2>
+      <div className="flex flex-wrap gap-2">
+        {profile.languages.map((lang) => (
+          <span
+            key={lang}
+            className="border border-neutral-700 px-3 py-1 text-base lg:text-xl text-neutral-200 hover:border-white transition-colors"
+          >
+            {lang}
+          </span>
+        ))}
+      </div>
     </div>
+  );
 }
 
-function ScrollPosition() {
+function Content({ opacities }) {
+  return (
+    <div className="w-full max-w-3xl">
+      <section
+        id="intro"
+        style={{ opacity: opacities.intro ?? 1 }}
+        className="flex min-h-screen flex-col justify-center px-6 py-20 lg:px-16 lg:py-24 transition-opacity duration-150"
+      >
+        <Introduction />
+      </section>
 
-    const [offset, setOffset] = useState(0);
-    const vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0)
+      <section
+        id="experience"
+        style={{ opacity: opacities.experience ?? 1 }}
+        className="flex min-h-screen flex-col justify-center gap-12 px-6 py-20 lg:px-16 lg:py-24 transition-opacity duration-150"
+      >
+        <Educations />
+        <WorkExperience />
+      </section>
 
-    useEffect(() => {
-        const onScroll = () => setOffset(window.pageYOffset);
-        window.removeEventListener('scroll', onScroll);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
-    }, []);
-
-    // console.log(vh)
-    // console.log(offset);
-    const [red, green, blue] = [255, 255, 255]
-    if(offset<=vh){
-        window.addEventListener('scroll', () => {
-            const y = 1 + (window.scrollY || window.pageYOffset)
-            const [r, g, b] = [red - y, green - y, blue - y].map(Math.round)
-            document.getElementById("intro").style.color = `rgb(${r}, ${g}, ${b})`
-        })
-    }else if(offset>vh && offset<=2*vh){
-        window.addEventListener('scroll', () => {
-            // console.log((window.scrollY || window.pageYOffset))
-            const y = 1 + (window.scrollY || window.pageYOffset)-vh
-            const [r, g, b] = [red - y, green - y, blue - y].map(Math.round)
-            document.getElementById("experience").style.color = `rgb(${r}, ${g}, ${b})`
-        })
-    }
-    else if(offset>2*vh && offset<=3*vh){
-        window.addEventListener('scroll', () => {
-            // console.log((window.scrollY || window.pageYOffset))
-            const y = 1 + (window.scrollY || window.pageYOffset)-2*vh
-            const [r, g, b] = [red - y, green - y, blue - y].map(Math.round)
-            document.getElementById("skill").style.color = `rgb(${r}, ${g}, ${b})`
-        })
-    }
-    
-};
-
-const Content = () => {
-    return (
-        <div>
-            <ContentDisplay />
-            <ScrollPosition />
-        </div>
-    );
-};
+      <section
+        id="skill"
+        style={{ opacity: opacities.skill ?? 1 }}
+        className="flex min-h-screen flex-col justify-center gap-12 px-6 py-20 lg:px-16 lg:py-24 transition-opacity duration-150"
+      >
+        <SkillSet />
+        <Language />
+      </section>
+    </div>
+  );
+}
 
 export default Content;
