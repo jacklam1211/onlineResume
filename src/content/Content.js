@@ -3,7 +3,7 @@ import profile from '../data/profile';
 
 function Introduction() {
   return (
-    <div className="text-3xl sm:text-4xl lg:text-6xl xl:text-7xl text-center lg:text-left space-y-3">
+    <div className="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl text-center lg:text-left space-y-3">
       <p>{profile.greeting}</p>
       <p>I am {profile.name}</p>
       <RoleRotator initialRole={profile.initialRole} roles={profile.roles} />
@@ -116,11 +116,11 @@ function Language() {
 
 function Content({ opacities }) {
   return (
-    <div className="w-full max-w-3xl">
+    <div className="w-full max-w-5xl">
       <section
         id="intro"
         style={{ opacity: opacities.intro ?? 1 }}
-        className="flex min-h-screen flex-col justify-center px-6 py-20 lg:px-16 lg:py-24 transition-opacity duration-150"
+        className="flex min-h-screen flex-col justify-center px-6 py-20 lg:px-12 xl:px-16 lg:py-24 transition-opacity duration-150"
       >
         <Introduction />
       </section>

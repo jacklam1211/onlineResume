@@ -86,7 +86,7 @@ function RoleRotator({ initialRole, roles }) {
     roleIndex === -1 ? initialRole.article : roles[roleIndex].article;
 
   return (
-    <p className="min-h-[1.25em] leading-tight">
+    <p className="min-h-[1.25em] leading-tight whitespace-nowrap">
       <span>{currentArticle} </span>
       <span className="underline decoration-2 underline-offset-8">{text}</span>
       <span
