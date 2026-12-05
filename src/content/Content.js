@@ -46,20 +46,68 @@ function WorkExperience() {
       <h2 className="text-3xl lg:text-5xl font-bold text-left mb-6">
         Work Experience
       </h2>
-      <div className="border-l border-neutral-800 pl-5 space-y-6">
-        {profile.experience.map((item) => (
-          <div
-            key={`${item.role}-${item.company}`}
-            className="text-lg lg:text-2xl text-left"
-          >
-            <p className="font-semibold text-white">
-              {item.role}, {item.company}
-            </p>
-            <p className="text-base lg:text-xl text-neutral-400">
-              {item.period} · {item.location}
-            </p>
-          </div>
-        ))}
+      <div className="border-l border-neutral-800 pl-5 space-y-8 text-left">
+        {profile.experience.map((entry) =>
+          entry.roles.length > 1 ? (
+            <div key={entry.company}>
+              <p className="text-xl lg:text-3xl font-bold text-white">
+                {entry.company}
+              </p>
+              <p className="text-base lg:text-xl text-neutral-400">
+                {entry.period} · {entry.location}
+              </p>
+              <div className="border-l border-neutral-800 pl-5 mt-4 space-y-8">
+                {entry.roles.map((role) => (
+                  <div key={`${entry.company}-${role.title}`}>
+                    <p className="text-lg lg:text-2xl font-semibold text-white">
+                      {role.title}
+                    </p>
+                    <p className="text-base lg:text-xl text-neutral-400">
+                      {role.period} · {role.location}
+                    </p>
+                    {role.tracks && (
+                      <div className="mt-4 space-y-5">
+                        {role.tracks.map((track) => (
+                          <div key={track.heading}>
+                            <p className="text-base lg:text-xl font-semibold text-neutral-200 mb-2">
+                              {track.heading}
+                            </p>
+                            <ul className="space-y-2 text-sm sm:text-base lg:text-lg text-neutral-300 leading-relaxed">
+                              {track.highlights.map((item) => (
+                                <li key={item}>- {item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {role.skills && (
+                      <div className="flex flex-wrap gap-2 mt-3">
+                        {role.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="text-xs sm:text-sm border border-neutral-800 px-2 py-0.5 text-neutral-400"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div key={entry.company} className="text-lg lg:text-2xl">
+              <p className="font-semibold text-white">
+                {entry.roles[0].title}, {entry.company}
+              </p>
+              <p className="text-base lg:text-xl text-neutral-400">
+                {entry.period} · {entry.location}
+              </p>
+            </div>
+          )
+        )}
       </div>
     </div>
   );
@@ -128,19 +176,23 @@ function Content({ opacities }) {
       <section
         id="experience"
         style={{ opacity: opacities.experience ?? 1 }}
-        className="flex min-h-screen flex-col justify-center gap-12 px-6 py-20 lg:px-16 lg:py-24 transition-opacity duration-150"
+        className="flex min-h-screen flex-col justify-center px-6 py-20 lg:px-12 xl:px-16 lg:py-24 transition-opacity duration-150"
       >
-        <Educations />
-        <WorkExperience />
+        <div className="max-w-3xl space-y-12">
+          <Educations />
+          <WorkExperience />
+        </div>
       </section>
 
       <section
         id="skill"
         style={{ opacity: opacities.skill ?? 1 }}
-        className="flex min-h-screen flex-col justify-center gap-12 px-6 py-20 lg:px-16 lg:py-24 transition-opacity duration-150"
+        className="flex min-h-screen flex-col justify-center px-6 py-20 lg:px-12 xl:px-16 lg:py-24 transition-opacity duration-150"
       >
-        <SkillSet />
-        <Language />
+        <div className="max-w-3xl space-y-12">
+          <SkillSet />
+          <Language />
+        </div>
       </section>
     </div>
   );

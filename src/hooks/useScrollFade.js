@@ -38,9 +38,13 @@ function useScrollFade(sectionIds) {
         }
 
         const rect = el.getBoundingClientRect();
-        const elementCenter = rect.top + rect.height / 2;
-        const distance = Math.abs(elementCenter - viewportCenter);
-        const maxDistance = Math.max(vh * 0.85, rect.height * 0.65);
+        const distance =
+          rect.top <= viewportCenter && rect.bottom >= viewportCenter
+            ? 0
+            : rect.top > viewportCenter
+            ? rect.top - viewportCenter
+            : viewportCenter - rect.bottom;
+        const maxDistance = vh * 0.85;
         const normalized = Math.min(distance / maxDistance, 1);
 
         nextOpacities[id] = Number(

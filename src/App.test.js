@@ -7,7 +7,7 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-test('renders portfolio sections, experience, skills, and languages', () => {
+test('renders portfolio sections, LinkedIn work experience, skills, and languages', () => {
   render(<App />);
 
   expect(screen.getByText(/Hello World!/i)).toBeInTheDocument();
@@ -15,10 +15,31 @@ test('renders portfolio sections, experience, skills, and languages', () => {
   expect(
     screen.getByText(/The Hong Kong Polytechnic University/i)
   ).toBeInTheDocument();
+
+  // IBM progression and tracks
+  expect(screen.getByText('IBM')).toBeInTheDocument();
+  expect(screen.getByText('Senior Consultant')).toBeInTheDocument();
+  expect(screen.getByText('Consultant')).toBeInTheDocument();
+  expect(screen.getByText('Associate Consultant')).toBeInTheDocument();
   expect(
-    screen.getByText(/Associate Technology Consultant, IBM/i)
+    screen.getByText(/Technical Lead \| Data & Operations \(Aviation Sector\)/i)
   ).toBeInTheDocument();
-  expect(screen.getByText('Spring Boot')).toBeInTheDocument();
+  expect(
+    screen.getByText(/DevOps Engineer \| DevOps Enterprise Suite \(Aviation Sector\)/i)
+  ).toBeInTheDocument();
+
+  // Earlier roles
+  expect(screen.getByText(/Summer Internship, CLP/i)).toBeInTheDocument();
+  expect(
+    screen.getByText(/Project Coordinator, Hong Kong RFID/i)
+  ).toBeInTheDocument();
+
+  // Skills & Languages
+  expect(screen.getAllByText('Red Hat OpenShift').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('Spring Batch').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('Dagster').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('GitHub Actions').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('CyberArk Conjur').length).toBeGreaterThan(0);
   expect(screen.getByText('React.js')).toBeInTheDocument();
   expect(screen.getByText('Cantonese')).toBeInTheDocument();
   expect(screen.getByText('English')).toBeInTheDocument();
