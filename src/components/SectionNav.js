@@ -28,7 +28,7 @@ function SectionNav({ sections, activeSection }) {
 
       <nav
         aria-label="Mobile section navigation"
-        className="flex lg:hidden sticky top-0 z-20 bg-black/90 backdrop-blur-sm border-b border-neutral-800 px-4 py-3 justify-center gap-4 text-xs sm:text-sm"
+        className="flex lg:hidden flex-wrap sticky top-0 z-20 bg-black/90 backdrop-blur-sm border-b border-neutral-800 px-4 py-3 justify-center gap-x-4 gap-y-1.5 text-xs sm:text-sm"
       >
         {sections.map((section) => {
           const isActive = activeSection === section.id;
@@ -48,7 +48,7 @@ function SectionNav({ sections, activeSection }) {
           href="#contact"
           className="text-neutral-400 hover:text-white transition-colors duration-200"
         >
-          04. contact
+          {`${String(sections.length + 1).padStart(2, '0')}. contact`}
         </a>
       </nav>
     </>

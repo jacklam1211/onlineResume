@@ -11,7 +11,8 @@ const profile = {
   sections: [
     { id: 'intro', label: '01. intro' },
     { id: 'experience', label: '02. experience' },
-    { id: 'skill', label: '03. skills' },
+    { id: 'projects', label: '03. projects' },
+    { id: 'skill', label: '04. skills' },
   ],
   socials: [
     {
@@ -90,6 +91,22 @@ const profile = {
           period: 'Jul 2020 - Jun 2021, Oct 2021 - May 2022',
           location: 'Hong Kong',
         },
+      ],
+    },
+  ],
+  projects: [
+    {
+      name: 'gaap3',
+      url: 'https://gaap3.pages.dev/',
+      tagline: 'Zero-Knowledge Encrypted Squad Planner',
+      description:
+        'A serverless group trip and gathering planner PWA with client-side AES-256-GCM encryption. Coordinate availability with group heatmaps, track multi-currency expenses with auto FX and receipt photos, and settle up with simplified minimum transfers.',
+      tech: [
+        'React',
+        'Tailwind CSS',
+        'Cloudflare Pages & D1',
+        'Web Crypto (E2EE)',
+        'PWA',
       ],
     },
   ],

@@ -92,6 +92,53 @@ function WorkExperience() {
   );
 }
 
+function Projects() {
+  return (
+    <div>
+      <h2 className="text-3xl lg:text-5xl font-bold text-left mb-6">
+        Projects
+      </h2>
+      <div className="border-l border-neutral-800 pl-5 space-y-8 text-left">
+        {profile.projects.map((project) => (
+          <div key={project.name}>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xl lg:text-3xl font-bold text-white hover:underline underline-offset-4 transition-colors"
+              >
+                {project.name} <span aria-hidden="true">↗</span>
+              </a>
+              <span className="text-sm lg:text-base text-neutral-500">
+                {project.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+              </span>
+            </div>
+            <p className="mt-1 text-base lg:text-xl text-neutral-400">
+              {project.tagline}
+            </p>
+            <p className="mt-3 text-base lg:text-xl text-neutral-200 leading-relaxed">
+              {project.description}
+            </p>
+            {project.tech && project.tech.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {project.tech.map((item) => (
+                  <span
+                    key={item}
+                    className="border border-neutral-700 px-3 py-1 text-sm lg:text-base text-neutral-300 hover:border-white transition-colors"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function SkillSet() {
   return (
     <div>
@@ -160,6 +207,16 @@ function Content({ opacities }) {
         <div className="max-w-3xl space-y-12">
           <Educations />
           <WorkExperience />
+        </div>
+      </section>
+
+      <section
+        id="projects"
+        style={{ opacity: opacities.projects ?? 1 }}
+        className="flex min-h-screen flex-col justify-center px-6 py-20 lg:px-12 xl:px-16 lg:py-24 transition-opacity duration-150"
+      >
+        <div className="max-w-3xl space-y-12">
+          <Projects />
         </div>
       </section>
 

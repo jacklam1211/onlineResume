@@ -96,3 +96,20 @@ test('RoleRotator transitions from Software Developer through target roles', () 
   advanceUntilText('IT Consultant');
   expect(screen.getByText(/^An\s*$/)).toBeInTheDocument();
 });
+
+test('renders Projects section with gaap3 website link and description', () => {
+  render(<App />);
+
+  expect(screen.getByRole('heading', { name: /Projects/i })).toBeInTheDocument();
+
+  const projectLink = screen.getByRole('link', { name: /gaap3/i });
+  expect(projectLink).toHaveAttribute('href', 'https://gaap3.pages.dev/');
+  expect(projectLink).toHaveAttribute('target', '_blank');
+  expect(projectLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+  expect(
+    screen.getByText(/Zero-Knowledge Encrypted Squad Planner/i)
+  ).toBeInTheDocument();
+  expect(screen.getByText(/AES-256-GCM/i)).toBeInTheDocument();
+  expect(screen.getByText('05. contact')).toBeInTheDocument();
+});
